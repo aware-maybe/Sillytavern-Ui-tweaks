@@ -1,0 +1,364 @@
+/* =====================================================================
+   LOREBOOK MOBILE
+   Layout only. Nothing here sets a colour, background, border colour or
+   font family, so the editor keeps whatever theme you use.
+
+   Everything is scoped under body.lbm-active, which index.js sets on
+   screens 1000px wide or less (or always, if "Use on every screen" is on).
+   ===================================================================== */
+
+/* ---------- settings block in the Extensions panel ---------- */
+.lbm-settings .inline-drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lbm-settings .lbm-hint {
+  display: block;
+  margin: 0 0 8px 1.8em;
+  opacity: 0.7;
+}
+
+/* =====================================================================
+   THE DRAWER
+   ===================================================================== */
+body.lbm-active #WorldInfo {
+  padding-left: 6px;
+  padding-right: 6px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  /* stop a fling at the end of the list from dragging the chat behind it */
+  overscroll-behavior: contain;
+}
+body.lbm-active #wi-holder {
+  margin: 0 0 6px;
+}
+
+/* =====================================================================
+   TOOLBARS
+   ===================================================================== */
+body.lbm-active #world_popup > .flex-container {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+/* Row 1: the lorebook picker gets its own full-width line, buttons underneath */
+body.lbm-active #world_popup > .flex-container:has(#world_editor_select) > small {
+  display: none; /* the "or" between Create and the picker, which no longer sits between them */
+}
+body.lbm-active #world_editor_select,
+body.lbm-active #world_editor_select ~ .select2-container {
+  order: -1;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  min-width: 0;
+}
+body.lbm-active #world_popup > .flex-container:has(#world_editor_select) > .menu_button {
+  flex: 1 1 0;
+}
+body.lbm-active #world_create_button {
+  flex: 2 1 auto !important;
+}
+
+/* Row 2: search and sort on one line, the entry buttons spread out below */
+body.lbm-active #world_info_search {
+  order: -2;
+  flex: 1 1 55% !important;
+  min-width: 0 !important;
+  margin: 0;
+}
+body.lbm-active #world_info_sort_order {
+  order: -1;
+  flex: 1 1 35% !important;
+  min-width: 0 !important;
+  margin: 0;
+}
+body.lbm-active #world_popup > .flex-container:has(#world_info_search) > .menu_button {
+  flex: 1 1 0;
+}
+body.lbm-active #world_info_pagination {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+body.lbm-active #world_info_pagination .paginationjs {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 6px;
+}
+body.lbm-active #world_info_pagination .paginationjs-pages ul {
+  flex-wrap: wrap;
+}
+
+/* =====================================================================
+   ENTRY HEADER
+   Row 1:  chevron  on/off  title ......................  status
+   Row 2:  position | depth | order | trigger %
+   Row 3:  drag handle ..........................  move  copy  delete
+   ===================================================================== */
+body.lbm-active .world_entry_form {
+  margin-bottom: 6px;
+}
+body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas:
+    "chev   kill title title title title"
+    "ctrl   ctrl ctrl  ctrl  ctrl  ctrl"
+    "handle .    .     move  copy  del";
+  align-items: center;
+  gap: 6px 4px;
+  padding: 6px 0 !important;
+}
+/* flatten the wrappers so their children can sit in the grid */
+body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header > .world_entry_thin_controls,
+body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header > .world_entry_thin_controls > .flex-container {
+  display: contents;
+}
+body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .drag-handle { grid-area: handle; justify-self: start; }
+body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .inline-drawer-toggle { grid-area: chev; padding-bottom: 0; }
+body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .killSwitch { grid-area: kill; }
+body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .move_entry_button { grid-area: move; }
+body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .duplicate_entry_button { grid-area: copy; }
+body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .delete_entry_button { grid-area: del; }
+body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .menu_button {
+  margin: 0;
+}
+
+body.lbm-active .WIEntryTitleAndStatus {
+  grid-area: title;
+  width: auto !important;
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+body.lbm-active .WIEntryTitleAndStatus > .flex-container {
+  min-width: 0;
+}
+body.lbm-active .WIEntryTitleAndStatus textarea[name="comment"] {
+  margin: 0;
+  min-width: 0;
+}
+body.lbm-active .WIEntryTitleAndStatus select[name="entryStateSelector"] {
+  margin: 0;
+  flex: 0 0 auto;
+  /* the options are single emoji, so the picker only needs room for one and its arrow */
+  width: 2.9em !important;
+  min-width: 0 !important;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+/* Position, depth, order and trigger % as even columns with their labels on top.
+   The template spells the class "WIEnteryHeaderControls"; both spellings are covered. */
+body.lbm-active .WIEnteryHeaderControls,
+body.lbm-active .WIEntryHeaderControls {
+  grid-area: ctrl;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+body.lbm-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) > .world_entry_form_control {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 1px;
+}
+body.lbm-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) > [name="PositionBlock"] {
+  flex-grow: 1.4;
+}
+body.lbm-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) .WIEntryHeaderTitleMobile {
+  display: block !important;
+  font-size: 0.8em;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+body.lbm-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) :is(select, input) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0;
+}
+
+/* =====================================================================
+   ENTRY BODY
+   ===================================================================== */
+body.lbm-active .world_entry .inline-drawer-outlet {
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* Primary keywords, logic and optional filter stacked full width */
+body.lbm-active .world_entry [name="keywordsAndLogicBlock"] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+body.lbm-active .world_entry [name="keywordsAndLogicBlock"] > .world_entry_form_control {
+  width: 100%;
+}
+body.lbm-active .world_entry [name="keywordsAndLogicBlock"] select[name="entryLogicType"] {
+  width: 100% !important;
+}
+body.lbm-active .world_entry [name="keywordsAndLogicBlock"] small.textAlignCenter {
+  text-align: left;
+}
+
+/* Outlet, scan depth, case-sensitive, whole words, group scoring, automation ID,
+   recursion level: two to a row */
+body.lbm-active .world_entry [name="perEntryOverridesBlock"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+body.lbm-active .world_entry [name="perEntryOverridesBlock"] > .world_entry_form_control {
+  min-width: 0;
+}
+body.lbm-active .world_entry [name="perEntryOverridesBlock"] :is(select, input) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+body.lbm-active .world_entry [name="perEntryOverridesBlock"] small.textAlignCenter {
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Content: let the title line, token count and the four recursion switches wrap,
+   and give the text box room to work in */
+body.lbm-active .world_entry [name="contentAndCharFilterBlock"] {
+  width: 100%;
+}
+body.lbm-active .world_entry [name="contentAndCharFilterBlock"] label > small > span.flexnowrap {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+body.lbm-active .world_entry [name="contentAndCharFilterBlock"] label > small > span.flexnowrap > .flex-container {
+  flex: 1 1 100%;
+  gap: 4px 14px;
+}
+body.lbm-active .world_entry textarea[name="content"] {
+  min-height: 12em;
+}
+body.lbm-active .world_entry .commentContainer {
+  width: 100%;
+}
+
+/* Inclusion group full width, then weight / sticky / cooldown / delay two to a row.
+   Character filter and generation triggers each get a full line. */
+body.lbm-active .world_entry_edit > .flex-container.flexGap10 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+body.lbm-active .world_entry_edit > .flex-container.flexGap10 > * {
+  min-width: 0;
+}
+body.lbm-active .world_entry_edit > .flex-container.flexGap10 > .flex4 {
+  grid-column: 1 / -1;
+}
+body.lbm-active .world_entry_edit > .flex-container.flexGap10 input {
+  width: 100%;
+  min-width: 0;
+}
+body.lbm-active .world_entry_edit > .flex-container.flexGap10 .marginBot5 {
+  margin-bottom: 2px;
+}
+
+/* Selective / Use Probability / Add Memo in one wrapping row */
+body.lbm-active .world_entry [name="WIEntryBottomControls"] > .wi-enter-footer-text {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+/* Additional Matching Sources: one column on narrow phones */
+body.lbm-active .world_entry .inline-drawer-outlet .inline-drawer-content.flexFlowRow {
+  flex-wrap: wrap;
+}
+body.lbm-active .world_entry .inline-drawer-outlet .inline-drawer-content.flexFlowRow > small {
+  flex: 1 1 12em;
+}
+
+/* =====================================================================
+   GLOBAL ACTIVATION SETTINGS
+   ===================================================================== */
+body.lbm-active #wiCheckboxes {
+  flex-flow: row wrap;
+}
+body.lbm-active #wiCheckboxes > label {
+  flex: 1 1 45%;
+  min-width: 0;
+}
+body.lbm-active #wiCheckboxes > label > small {
+  white-space: normal;
+}
+
+/* =====================================================================
+   BIGGER TAP TARGETS  (setting: "Bigger tap targets")
+   ===================================================================== */
+body.lbm-big #WorldInfo .menu_button {
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+body.lbm-big #WorldInfo .menu_button.displayNone,
+body.lbm-big #WorldInfo .menu_button[style*="display: none"] {
+  display: none !important;
+}
+body.lbm-big .world_entry_form > .inline-drawer > .inline-drawer-header .inline-drawer-toggle,
+body.lbm-big .world_entry_form > .inline-drawer > .inline-drawer-header .killSwitch {
+  font-size: 1.45em;
+  padding: 6px 4px;
+}
+body.lbm-big .world_entry_form > .inline-drawer > .inline-drawer-header .drag-handle {
+  font-size: 1.3em;
+  padding: 6px 8px;
+  /* the list can still be scrolled by swiping anywhere else; this keeps the handle for dragging */
+  touch-action: none;
+}
+body.lbm-big .world_entry_form > .inline-drawer > .inline-drawer-header .menu_button {
+  min-width: 34px;
+  min-height: 36px;
+  padding: 0;
+}
+body.lbm-big #WorldInfo input[type="checkbox"] {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
+body.lbm-big #WorldInfo :is(label.checkbox, label.checkbox_label) {
+  min-height: 32px;
+  align-items: center;
+}
+body.lbm-big #WorldInfo .switch_input_type_icon {
+  height: 28px;
+  font-size: 1.2em;
+}
+body.lbm-big #WorldInfo .editor_maximize {
+  padding: 6px;
+}
+body.lbm-big #WorldInfo .inline-drawer-header.standoutHeader,
+body.lbm-big .world_entry .inline-drawer-outlet .inline-drawer-header {
+  min-height: 40px;
+}
+
+/* =====================================================================
+   NO ZOOM ON iOS  (setting: "Stop iPhone and iPad zooming in on fields")
+   Safari zooms on focus when a field's text is under 16px.
+   ===================================================================== */
+body.lbm-nozoom #WorldInfo :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select),
+body.lbm-nozoom #WorldInfo .select2-search__field {
+  font-size: 16px !important;
+}
