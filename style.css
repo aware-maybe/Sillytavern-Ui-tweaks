@@ -1,91 +1,517 @@
-/* =====================================================================
-   LOREBOOK MOBILE
-   Layout only. Nothing here sets a colour, background, border colour or
-   font family, so the editor keeps whatever theme you use.
+/* ==========================================================================
+   Mobile UI Tweaks — styles
 
-   Everything is scoped under body.lbm-active, which index.js sets on
-   screens 1000px wide or less (or always, if "Use on every screen" is on).
-   ===================================================================== */
+   Three parts:
+     1. The settings panel, in the Starkit design language. Classic follows
+        your SillyTavern theme; Space Age applies while <body> has the class
+        "mut-space-age-panels".
+     2. The lorebook tweak, under body.mut-lb-active.
+     3. The chat box tweak, under body.mut-chat-active.
 
-/* ---------- settings block in the Extensions panel ---------- */
-.lbm-settings .inline-drawer-content {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+   Parts 2 and 3 are layout only: nothing in them sets a colour, background,
+   border colour or font, so SillyTavern keeps whatever theme you use.
+   index.js adds their classes on screens 1000px wide or less (or always, if
+   "Use on every screen" is on).
+   ========================================================================== */
+
+/* ==========================================================================
+   1. SETTINGS PANEL — Classic
+   All colours come from the --mut-* variables, which Space Age remaps.
+   ========================================================================== */
+.mut-settings {
+    --mut-text: var(--SmartThemeBodyColor, #dcdcd2);
+    --mut-accent: var(--SmartThemeQuoteColor, #e18a24);
+    --mut-accent-ink: var(--SmartThemeBlurTintColor, #171717);
+    --mut-surface: color-mix(in srgb, var(--mut-text) 4%, transparent);
+    --mut-surface-2: color-mix(in srgb, var(--mut-text) 8%, transparent);
+    --mut-surface-3: color-mix(in srgb, var(--mut-text) 13%, transparent);
+    --mut-line: color-mix(in srgb, var(--mut-text) 12%, transparent);
+    --mut-muted: color-mix(in srgb, var(--mut-text) 62%, transparent);
+    --mut-accent-line: color-mix(in srgb, var(--mut-accent) 55%, transparent);
+    --mut-track-on: var(--mut-accent);
+    --mut-knob: var(--mut-text);
+    --mut-knob-on: var(--mut-accent-ink);
+    --mut-radius: 10px;
+    --mut-radius-sm: 7px;
+    --mut-tap: 38px;
 }
-.lbm-settings .lbm-hint {
-  display: block;
-  margin: 0 0 8px 1.8em;
-  opacity: 0.7;
+
+/* on/off options: switch rows, like the other Starkit extensions */
+.mut-settings .checkbox_label {
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 5px 0;
+    cursor: pointer;
+}
+.mut-settings .checkbox_label input[type="checkbox"] {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: 38px;
+    height: 22px;
+    margin: 0;
+    overflow: visible;
+    border-radius: 999px;
+    border: 1px solid var(--mut-line);
+    outline: none;
+    background: var(--mut-surface-3);
+    box-shadow: none;
+    transform: none;
+    filter: none;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.mut-settings .checkbox_label input[type="checkbox"]::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    clip-path: none;
+    box-shadow: none;
+    background: var(--mut-knob);
+    transform: none;
+    transition: transform 0.2s ease, background-color 0.2s;
+}
+.mut-settings .checkbox_label input[type="checkbox"]:checked {
+    background: var(--mut-track-on);
+    border-color: var(--mut-accent);
+}
+.mut-settings .checkbox_label input[type="checkbox"]:checked::before {
+    transform: translateX(16px);
+    background: var(--mut-knob-on);
+}
+.mut-settings input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--mut-accent);
+    outline-offset: 2px;
 }
 
+/* the explanation under each switch lines up with the switch's text */
+.mut-settings .mut-note {
+    display: block;
+    margin: -2px 0 8px 50px;
+    color: var(--mut-muted);
+    line-height: 1.35;
+}
+.mut-settings .mut-main-switch > span {
+    font-weight: 600;
+}
+
+/* each tweak's options: a submenu that opens and closes, shown while the tweak is on */
+.mut-settings .mut-group.mut-off .mut-sub {
+    display: none;
+}
+.mut-settings .mut-sub {
+    margin: 2px 0 6px;
+    background: var(--mut-surface);
+    border: 1px solid var(--mut-line);
+    border-radius: var(--mut-radius);
+}
+.mut-settings .mut-sub > .mut-sub-header {
+    min-height: var(--mut-tap);
+    padding: 6px 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--mut-muted);
+    cursor: pointer;
+}
+/* SillyTavern shades every drawer header in the Extensions panel; inside this panel the box
+   around the submenu is enough. The IDs match the strength of SillyTavern's own rule. */
+:is(#extensions_settings, #extensions_settings2) .mut-settings .mut-sub > .mut-sub-header {
+    margin: 0;
+    padding: 6px 12px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+:is(#extensions_settings, #extensions_settings2) .mut-settings .mut-sub > .mut-sub-header:hover {
+    filter: none;
+    color: var(--mut-text);
+}
+.mut-settings .mut-sub > .mut-sub-header .inline-drawer-icon {
+    font-size: 1.25em;
+}
+.mut-settings .mut-sub > .mut-sub-content {
+    padding: 2px 12px 6px;
+    border-top: 1px solid var(--mut-line);
+}
+
+/* field labels: small caps, like the other Starkit extensions */
+.mut-settings .mut-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 8px 0;
+}
+.mut-settings .mut-field > label {
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--mut-muted);
+}
+.mut-settings .text_pole {
+    min-height: var(--mut-tap);
+    margin: 0;
+    padding: 7px 11px;
+    color: var(--mut-text);
+    background: var(--mut-surface);
+    border: 1px solid var(--mut-line);
+    border-radius: var(--mut-radius-sm);
+    outline: none;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+.mut-settings .text_pole:focus {
+    border-color: var(--mut-accent-line);
+    background: var(--mut-surface-2);
+}
+.mut-settings hr.sysHR {
+    margin: 6px 0;
+    border: 0;
+    height: 1px;
+    background: var(--mut-line);
+}
+
+@media (pointer: coarse) {
+    .mut-settings {
+        --mut-tap: 44px;
+    }
+    /* 16px stops iOS Safari from zooming into inputs */
+    .mut-settings .text_pole {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mut-settings * {
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   1. SETTINGS PANEL — STARKIT · SPACE AGE '72
+   Only applies while <body> has the class "mut-space-age-panels".
+   ========================================================================== */
+@font-face {
+    font-family: "Starkit Righteous";
+    src: url("fonts/righteous-latin-400-normal.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: "Starkit Space Mono";
+    src: url("fonts/space-mono-latin-400-normal.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: "Starkit Space Mono";
+    src: url("fonts/space-mono-latin-700-normal.woff2") format("woff2");
+    font-weight: 700; font-style: normal; font-display: swap;
+}
+
+body.mut-space-age-panels {
+    --sa-bg: #1f1510;
+    --sa-surface: #2c1f17;
+    --sa-surface-2: #3a2a1f;
+    --sa-ink: #f7e8c9;
+    --sa-muted: #bfa47e;
+    --sa-line: #5a4030;
+    --sa-item-line: #4a3527;
+    --sa-btn-line: #6b4c37;
+    --sa-orange: #ff7a1a;
+    --sa-gold: #f2b636;
+    --sa-red: #e2412b;
+    --sa-display: "Starkit Righteous", "Righteous", "Trebuchet MS", sans-serif;
+    --sa-mono: "Starkit Space Mono", "Space Mono", ui-monospace, monospace;
+    --sa-panel-bg:
+        radial-gradient(circle at 100% 100%, #e2412b 0 34px, #1f1510 34px 38px, #ff7a1a 38px 47px, #1f1510 47px 51px, #f2b636 51px 59px, transparent 60px),
+        radial-gradient(1.5px 1.5px at 50% 50%, rgba(247, 232, 201, .18) 98%, transparent) 0 0 / 31px 37px,
+        #1f1510;
+    --sa-stripes-top:
+        linear-gradient(#f2b636 0 0) left 0 / 100% 3px no-repeat,
+        linear-gradient(#ff7a1a 0 0) left 5px / 100% 3px no-repeat,
+        linear-gradient(#e2412b 0 0) left 10px / 100% 3px no-repeat;
+    --sa-track-on: repeating-linear-gradient(90deg, #e2412b 0 7px, #ff7a1a 7px 14px, #f2b636 14px 21px);
+    --sa-primary: linear-gradient(180deg, #ff8f3a, #ff6a0a);
+    --sa-panel-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+}
+
+body.mut-space-age-panels .mut-settings > .inline-drawer > .inline-drawer-header b {
+    font-family: var(--sa-display);
+    font-weight: 400;
+    letter-spacing: .02em;
+}
+body.mut-space-age-panels .mut-settings > .inline-drawer > .inline-drawer-content {
+    margin: 6px 0 10px;
+    padding: 14px 14px 26px;
+    color: var(--sa-ink);
+    font-family: var(--sa-mono);
+    font-size: .88em;
+    background: var(--sa-panel-bg);
+    border: 1.5px solid var(--sa-line);
+    border-radius: 20px;
+    box-shadow: var(--sa-panel-shadow);
+}
+body.mut-space-age-panels .mut-settings .text_pole,
+body.mut-space-age-panels .mut-settings select {
+    color: var(--sa-ink);
+    background: var(--sa-surface-2);
+    border: 1.5px solid var(--sa-btn-line);
+    border-radius: 10px;
+    font-family: var(--sa-mono);
+}
+body.mut-space-age-panels .mut-settings .text_pole:focus,
+body.mut-space-age-panels .mut-settings select:focus {
+    border-color: var(--sa-orange);
+    outline: none;
+}
+body.mut-space-age-panels .mut-settings .mut-main-switch > span {
+    font-family: var(--sa-display);
+    font-weight: 400;
+    font-size: 1.15em;
+    letter-spacing: .02em;
+}
+body.mut-space-age-panels .mut-settings .mut-sub {
+    background: var(--sa-surface);
+    border: 1.5px solid var(--sa-item-line);
+    border-radius: 12px;
+}
+body.mut-space-age-panels .mut-settings .mut-sub > .mut-sub-header {
+    font-size: .78em;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--sa-muted);
+}
+body.mut-space-age-panels .mut-settings .mut-sub > .mut-sub-header .inline-drawer-icon {
+    color: var(--sa-gold);
+}
+body.mut-space-age-panels .mut-settings .mut-sub > .mut-sub-content {
+    border-top: 1.5px solid var(--sa-item-line);
+}
+body.mut-space-age-panels .mut-settings .mut-field > label {
+    font-size: .78em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--sa-muted);
+}
+body.mut-space-age-panels .mut-settings hr.sysHR {
+    height: 13px;
+    border: 0;
+    margin: 12px 0;
+    background: var(--sa-stripes-top);
+    opacity: 1;
+}
+body.mut-space-age-panels .mut-settings small,
+body.mut-space-age-panels .mut-settings .mut-note {
+    color: var(--sa-muted);
+}
+
+/* remap the Classic colour variables */
+body.mut-space-age-panels .mut-settings {
+    --mut-text: var(--sa-ink);
+    --mut-accent: var(--sa-orange);
+    --mut-accent-ink: var(--sa-bg);
+    --mut-surface: var(--sa-surface);
+    --mut-surface-2: var(--sa-surface-2);
+    --mut-surface-3: #4a3527;
+    --mut-line: var(--sa-item-line);
+    --mut-muted: var(--sa-muted);
+    --mut-accent-line: rgba(255, 122, 26, .6);
+    --mut-track-on: var(--sa-track-on);
+    --mut-knob: var(--sa-muted);
+    --mut-knob-on: var(--sa-ink);
+}
+
+/* ==========================================================================
+   Starkit Look switches (the same block is in every Starkit extension)
+   ========================================================================== */
+.starkit-look {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 12px;
+    color: var(--SmartThemeBodyColor, #dcdcd2);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #dcdcd2) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, #dcdcd2) 12%, transparent);
+    border-radius: 10px;
+}
+.starkit-look-title {
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--SmartThemeBodyColor, #dcdcd2) 62%, transparent);
+}
+.starkit-look-title small {
+    font-size: 0.95em;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-left: 4px;
+}
+.starkit-look-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+}
+.starkit-look-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1 1 150px;
+}
+.starkit-look-text span { font-weight: 500; }
+.starkit-look-text small {
+    font-size: 0.82em;
+    color: color-mix(in srgb, var(--SmartThemeBodyColor, #dcdcd2) 62%, transparent);
+}
+.starkit-look-seg {
+    display: inline-flex;
+    flex: none;
+    gap: 3px;
+    padding: 3px;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #dcdcd2) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, #dcdcd2) 12%, transparent);
+    border-radius: 10px;
+}
+.starkit-look-seg .starkit-look-btn {
+    appearance: none;
+    margin: 0;
+    min-height: 34px;
+    padding: 5px 12px;
+    font: inherit;
+    font-size: 0.88em;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--SmartThemeBodyColor, #dcdcd2);
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+.starkit-look-seg .starkit-look-btn:hover {
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #dcdcd2) 8%, transparent);
+}
+.starkit-look-seg .starkit-look-btn.is-on {
+    font-weight: 600;
+    color: var(--SmartThemeBlurTintColor, #171717);
+    background: var(--SmartThemeQuoteColor, #e18a24);
+}
+.starkit-look-seg .starkit-look-btn:focus-visible {
+    outline: 2px solid var(--SmartThemeQuoteColor, #e18a24);
+    outline-offset: 2px;
+}
+
+/* Space Age: the switches live in the settings panel, so they follow the panel look */
+body.mut-space-age-panels .mut-settings .starkit-look {
+    color: var(--sa-ink);
+    font-family: var(--sa-mono);
+    background: var(--sa-surface);
+    border: 1.5px solid var(--sa-item-line);
+    border-radius: 12px;
+}
+body.mut-space-age-panels .mut-settings .starkit-look-title,
+body.mut-space-age-panels .mut-settings .starkit-look-text small { color: var(--sa-muted); }
+body.mut-space-age-panels .mut-settings .starkit-look-title { font-size: .72em; font-weight: 700; letter-spacing: .12em; }
+body.mut-space-age-panels .mut-settings .starkit-look-text span { font-weight: 700; }
+body.mut-space-age-panels .mut-settings .starkit-look-seg {
+    background: var(--sa-bg);
+    border: 1.5px solid var(--sa-btn-line);
+    border-radius: 999px;
+}
+body.mut-space-age-panels .mut-settings .starkit-look-seg .starkit-look-btn {
+    color: var(--sa-muted);
+    font-family: var(--sa-mono);
+    font-weight: 700;
+    border-radius: 999px;
+}
+body.mut-space-age-panels .mut-settings .starkit-look-seg .starkit-look-btn:hover { color: var(--sa-ink); background: transparent; }
+body.mut-space-age-panels .mut-settings .starkit-look-seg .starkit-look-btn.is-on {
+    color: var(--sa-bg);
+    background: var(--sa-primary);
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25);
+}
+
+/* ==========================================================================
+   2. LOREBOOK EDITOR  (layout only)
+   ========================================================================== */
 /* =====================================================================
    THE DRAWER
    ===================================================================== */
-body.lbm-active #WorldInfo {
+body.mut-lb-active #WorldInfo {
   padding-left: 6px;
   padding-right: 6px;
   padding-bottom: max(10px, env(safe-area-inset-bottom));
   /* stop a fling at the end of the list from dragging the chat behind it */
   overscroll-behavior: contain;
 }
-body.lbm-active #wi-holder {
+body.mut-lb-active #wi-holder {
   margin: 0 0 6px;
 }
 
 /* =====================================================================
    TOOLBARS
    ===================================================================== */
-body.lbm-active #world_popup > .flex-container {
+body.mut-lb-active #world_popup > .flex-container {
   flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 6px;
 }
 
 /* Row 1: the lorebook picker gets its own full-width line, buttons underneath */
-body.lbm-active #world_popup > .flex-container:has(#world_editor_select) > small {
+body.mut-lb-active #world_popup > .flex-container:has(#world_editor_select) > small {
   display: none; /* the "or" between Create and the picker, which no longer sits between them */
 }
-body.lbm-active #world_editor_select,
-body.lbm-active #world_editor_select ~ .select2-container {
+body.mut-lb-active #world_editor_select,
+body.mut-lb-active #world_editor_select ~ .select2-container {
   order: -1;
   flex: 1 1 100% !important;
   width: 100% !important;
   min-width: 0;
 }
-body.lbm-active #world_popup > .flex-container:has(#world_editor_select) > .menu_button {
+body.mut-lb-active #world_popup > .flex-container:has(#world_editor_select) > .menu_button {
   flex: 1 1 0;
 }
-body.lbm-active #world_create_button {
+body.mut-lb-active #world_create_button {
   flex: 2 1 auto !important;
 }
 
 /* Row 2: search and sort on one line, the entry buttons spread out below */
-body.lbm-active #world_info_search {
+body.mut-lb-active #world_info_search {
   order: -2;
   flex: 1 1 55% !important;
   min-width: 0 !important;
   margin: 0;
 }
-body.lbm-active #world_info_sort_order {
+body.mut-lb-active #world_info_sort_order {
   order: -1;
   flex: 1 1 35% !important;
   min-width: 0 !important;
   margin: 0;
 }
-body.lbm-active #world_popup > .flex-container:has(#world_info_search) > .menu_button {
+body.mut-lb-active #world_popup > .flex-container:has(#world_info_search) > .menu_button {
   flex: 1 1 0;
 }
-body.lbm-active #world_info_pagination {
+body.mut-lb-active #world_info_pagination {
   flex: 1 1 100%;
   min-width: 0;
 }
-body.lbm-active #world_info_pagination .paginationjs {
+body.mut-lb-active #world_info_pagination .paginationjs {
   flex-wrap: wrap;
   justify-content: center;
   row-gap: 6px;
 }
-body.lbm-active #world_info_pagination .paginationjs-pages ul {
+body.mut-lb-active #world_info_pagination .paginationjs-pages ul {
   flex-wrap: wrap;
 }
 
@@ -95,10 +521,10 @@ body.lbm-active #world_info_pagination .paginationjs-pages ul {
    Row 2:  position | depth | order | trigger %
    Row 3:  drag handle ..........................  move  copy  delete
    ===================================================================== */
-body.lbm-active .world_entry_form {
+body.mut-lb-active .world_entry_form {
   margin-bottom: 6px;
 }
-body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header {
+body.mut-lb-active .world_entry_form > .inline-drawer > .inline-drawer-header {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto auto auto;
   grid-template-areas:
@@ -110,35 +536,35 @@ body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header {
   padding: 6px 0 !important;
 }
 /* flatten the wrappers so their children can sit in the grid */
-body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header > .world_entry_thin_controls,
-body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header > .world_entry_thin_controls > .flex-container {
+body.mut-lb-active .world_entry_form > .inline-drawer > .inline-drawer-header > .world_entry_thin_controls,
+body.mut-lb-active .world_entry_form > .inline-drawer > .inline-drawer-header > .world_entry_thin_controls > .flex-container {
   display: contents;
 }
-body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .drag-handle { grid-area: handle; justify-self: start; }
-body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .inline-drawer-toggle { grid-area: chev; padding-bottom: 0; }
-body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .killSwitch { grid-area: kill; }
-body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .move_entry_button { grid-area: move; }
-body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .duplicate_entry_button { grid-area: copy; }
-body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .delete_entry_button { grid-area: del; }
-body.lbm-active .world_entry_form > .inline-drawer > .inline-drawer-header .menu_button {
+body.mut-lb-active .world_entry_form > .inline-drawer > .inline-drawer-header .drag-handle { grid-area: handle; justify-self: start; }
+body.mut-lb-active .world_entry_form > .inline-drawer > .inline-drawer-header .inline-drawer-toggle { grid-area: chev; padding-bottom: 0; }
+body.mut-lb-active .world_entry_form > .inline-drawer > .inline-drawer-header .killSwitch { grid-area: kill; }
+body.mut-lb-active .world_entry_form > .inline-drawer > .inline-drawer-header .move_entry_button { grid-area: move; }
+body.mut-lb-active .world_entry_form > .inline-drawer > .inline-drawer-header .duplicate_entry_button { grid-area: copy; }
+body.mut-lb-active .world_entry_form > .inline-drawer > .inline-drawer-header .delete_entry_button { grid-area: del; }
+body.mut-lb-active .world_entry_form > .inline-drawer > .inline-drawer-header .menu_button {
   margin: 0;
 }
 
-body.lbm-active .WIEntryTitleAndStatus {
+body.mut-lb-active .WIEntryTitleAndStatus {
   grid-area: title;
   width: auto !important;
   min-width: 0;
   flex-wrap: nowrap;
   gap: 4px;
 }
-body.lbm-active .WIEntryTitleAndStatus > .flex-container {
+body.mut-lb-active .WIEntryTitleAndStatus > .flex-container {
   min-width: 0;
 }
-body.lbm-active .WIEntryTitleAndStatus textarea[name="comment"] {
+body.mut-lb-active .WIEntryTitleAndStatus textarea[name="comment"] {
   margin: 0;
   min-width: 0;
 }
-body.lbm-active .WIEntryTitleAndStatus select[name="entryStateSelector"] {
+body.mut-lb-active .WIEntryTitleAndStatus select[name="entryStateSelector"] {
   margin: 0;
   flex: 0 0 auto;
   /* the options are single emoji, so the picker only needs room for one and its arrow */
@@ -150,8 +576,8 @@ body.lbm-active .WIEntryTitleAndStatus select[name="entryStateSelector"] {
 
 /* Position, depth, order and trigger % as even columns with their labels on top.
    The template spells the class "WIEnteryHeaderControls"; both spellings are covered. */
-body.lbm-active .WIEnteryHeaderControls,
-body.lbm-active .WIEntryHeaderControls {
+body.mut-lb-active .WIEnteryHeaderControls,
+body.mut-lb-active .WIEntryHeaderControls {
   grid-area: ctrl;
   display: flex;
   flex-wrap: nowrap;
@@ -159,7 +585,7 @@ body.lbm-active .WIEntryHeaderControls {
   width: 100%;
   min-width: 0;
 }
-body.lbm-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) > .world_entry_form_control {
+body.mut-lb-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) > .world_entry_form_control {
   flex: 1 1 0;
   min-width: 0;
   flex-direction: column;
@@ -167,10 +593,10 @@ body.lbm-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) > .world_en
   align-items: stretch;
   gap: 1px;
 }
-body.lbm-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) > [name="PositionBlock"] {
+body.mut-lb-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) > [name="PositionBlock"] {
   flex-grow: 1.4;
 }
-body.lbm-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) .WIEntryHeaderTitleMobile {
+body.mut-lb-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) .WIEntryHeaderTitleMobile {
   display: block !important;
   font-size: 0.8em;
   opacity: 0.75;
@@ -179,7 +605,7 @@ body.lbm-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) .WIEntryHea
   text-overflow: ellipsis;
   margin: 0;
 }
-body.lbm-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) :is(select, input) {
+body.mut-lb-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) :is(select, input) {
   width: 100% !important;
   min-width: 0 !important;
   max-width: none !important;
@@ -189,44 +615,44 @@ body.lbm-active :is(.WIEnteryHeaderControls, .WIEntryHeaderControls) :is(select,
 /* =====================================================================
    ENTRY BODY
    ===================================================================== */
-body.lbm-active .world_entry .inline-drawer-outlet {
+body.mut-lb-active .world_entry .inline-drawer-outlet {
   gap: 10px;
   padding-top: 4px;
 }
 
 /* Primary keywords, logic and optional filter stacked full width */
-body.lbm-active .world_entry [name="keywordsAndLogicBlock"] {
+body.mut-lb-active .world_entry [name="keywordsAndLogicBlock"] {
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
 }
-body.lbm-active .world_entry [name="keywordsAndLogicBlock"] > .world_entry_form_control {
+body.mut-lb-active .world_entry [name="keywordsAndLogicBlock"] > .world_entry_form_control {
   width: 100%;
 }
-body.lbm-active .world_entry [name="keywordsAndLogicBlock"] select[name="entryLogicType"] {
+body.mut-lb-active .world_entry [name="keywordsAndLogicBlock"] select[name="entryLogicType"] {
   width: 100% !important;
 }
-body.lbm-active .world_entry [name="keywordsAndLogicBlock"] small.textAlignCenter {
+body.mut-lb-active .world_entry [name="keywordsAndLogicBlock"] small.textAlignCenter {
   text-align: left;
 }
 
 /* Outlet, scan depth, case-sensitive, whole words, group scoring, automation ID,
    recursion level: two to a row */
-body.lbm-active .world_entry [name="perEntryOverridesBlock"] {
+body.mut-lb-active .world_entry [name="perEntryOverridesBlock"] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   align-items: end;
 }
-body.lbm-active .world_entry [name="perEntryOverridesBlock"] > .world_entry_form_control {
+body.mut-lb-active .world_entry [name="perEntryOverridesBlock"] > .world_entry_form_control {
   min-width: 0;
 }
-body.lbm-active .world_entry [name="perEntryOverridesBlock"] :is(select, input) {
+body.mut-lb-active .world_entry [name="perEntryOverridesBlock"] :is(select, input) {
   width: 100% !important;
   min-width: 0 !important;
   max-width: none !important;
 }
-body.lbm-active .world_entry [name="perEntryOverridesBlock"] small.textAlignCenter {
+body.mut-lb-active .world_entry [name="perEntryOverridesBlock"] small.textAlignCenter {
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
@@ -235,130 +661,214 @@ body.lbm-active .world_entry [name="perEntryOverridesBlock"] small.textAlignCent
 
 /* Content: let the title line, token count and the four recursion switches wrap,
    and give the text box room to work in */
-body.lbm-active .world_entry [name="contentAndCharFilterBlock"] {
+body.mut-lb-active .world_entry [name="contentAndCharFilterBlock"] {
   width: 100%;
 }
-body.lbm-active .world_entry [name="contentAndCharFilterBlock"] label > small > span.flexnowrap {
+body.mut-lb-active .world_entry [name="contentAndCharFilterBlock"] label > small > span.flexnowrap {
   flex-wrap: wrap;
   row-gap: 6px;
 }
-body.lbm-active .world_entry [name="contentAndCharFilterBlock"] label > small > span.flexnowrap > .flex-container {
+body.mut-lb-active .world_entry [name="contentAndCharFilterBlock"] label > small > span.flexnowrap > .flex-container {
   flex: 1 1 100%;
   gap: 4px 14px;
 }
-body.lbm-active .world_entry textarea[name="content"] {
+body.mut-lb-active .world_entry textarea[name="content"] {
   min-height: 12em;
 }
-body.lbm-active .world_entry .commentContainer {
+body.mut-lb-active .world_entry .commentContainer {
   width: 100%;
 }
 
 /* Inclusion group full width, then weight / sticky / cooldown / delay two to a row.
    Character filter and generation triggers each get a full line. */
-body.lbm-active .world_entry_edit > .flex-container.flexGap10 {
+body.mut-lb-active .world_entry_edit > .flex-container.flexGap10 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
-body.lbm-active .world_entry_edit > .flex-container.flexGap10 > * {
+body.mut-lb-active .world_entry_edit > .flex-container.flexGap10 > * {
   min-width: 0;
 }
-body.lbm-active .world_entry_edit > .flex-container.flexGap10 > .flex4 {
+body.mut-lb-active .world_entry_edit > .flex-container.flexGap10 > .flex4 {
   grid-column: 1 / -1;
 }
-body.lbm-active .world_entry_edit > .flex-container.flexGap10 input {
+body.mut-lb-active .world_entry_edit > .flex-container.flexGap10 input {
   width: 100%;
   min-width: 0;
 }
-body.lbm-active .world_entry_edit > .flex-container.flexGap10 .marginBot5 {
+body.mut-lb-active .world_entry_edit > .flex-container.flexGap10 .marginBot5 {
   margin-bottom: 2px;
 }
 
 /* Selective / Use Probability / Add Memo in one wrapping row */
-body.lbm-active .world_entry [name="WIEntryBottomControls"] > .wi-enter-footer-text {
+body.mut-lb-active .world_entry [name="WIEntryBottomControls"] > .wi-enter-footer-text {
   flex-direction: row;
   flex-wrap: wrap;
   gap: 4px 16px;
 }
 
 /* Additional Matching Sources: one column on narrow phones */
-body.lbm-active .world_entry .inline-drawer-outlet .inline-drawer-content.flexFlowRow {
+body.mut-lb-active .world_entry .inline-drawer-outlet .inline-drawer-content.flexFlowRow {
   flex-wrap: wrap;
 }
-body.lbm-active .world_entry .inline-drawer-outlet .inline-drawer-content.flexFlowRow > small {
+body.mut-lb-active .world_entry .inline-drawer-outlet .inline-drawer-content.flexFlowRow > small {
   flex: 1 1 12em;
 }
 
 /* =====================================================================
    GLOBAL ACTIVATION SETTINGS
    ===================================================================== */
-body.lbm-active #wiCheckboxes {
+body.mut-lb-active #wiCheckboxes {
   flex-flow: row wrap;
 }
-body.lbm-active #wiCheckboxes > label {
+body.mut-lb-active #wiCheckboxes > label {
   flex: 1 1 45%;
   min-width: 0;
 }
-body.lbm-active #wiCheckboxes > label > small {
+body.mut-lb-active #wiCheckboxes > label > small {
   white-space: normal;
 }
 
 /* =====================================================================
    BIGGER TAP TARGETS  (setting: "Bigger tap targets")
    ===================================================================== */
-body.lbm-big #WorldInfo .menu_button {
+body.mut-lb-big #WorldInfo .menu_button {
   min-width: 40px;
   min-height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
-body.lbm-big #WorldInfo .menu_button.displayNone,
-body.lbm-big #WorldInfo .menu_button[style*="display: none"] {
+body.mut-lb-big #WorldInfo .menu_button.displayNone,
+body.mut-lb-big #WorldInfo .menu_button[style*="display: none"] {
   display: none !important;
 }
-body.lbm-big .world_entry_form > .inline-drawer > .inline-drawer-header .inline-drawer-toggle,
-body.lbm-big .world_entry_form > .inline-drawer > .inline-drawer-header .killSwitch {
+body.mut-lb-big .world_entry_form > .inline-drawer > .inline-drawer-header .inline-drawer-toggle,
+body.mut-lb-big .world_entry_form > .inline-drawer > .inline-drawer-header .killSwitch {
   font-size: 1.45em;
   padding: 6px 4px;
 }
-body.lbm-big .world_entry_form > .inline-drawer > .inline-drawer-header .drag-handle {
+body.mut-lb-big .world_entry_form > .inline-drawer > .inline-drawer-header .drag-handle {
   font-size: 1.3em;
   padding: 6px 8px;
   /* the list can still be scrolled by swiping anywhere else; this keeps the handle for dragging */
   touch-action: none;
 }
-body.lbm-big .world_entry_form > .inline-drawer > .inline-drawer-header .menu_button {
+body.mut-lb-big .world_entry_form > .inline-drawer > .inline-drawer-header .menu_button {
   min-width: 34px;
   min-height: 36px;
   padding: 0;
 }
-body.lbm-big #WorldInfo input[type="checkbox"] {
+body.mut-lb-big #WorldInfo input[type="checkbox"] {
   width: 1.25em;
   height: 1.25em;
   flex-shrink: 0;
 }
-body.lbm-big #WorldInfo :is(label.checkbox, label.checkbox_label) {
+body.mut-lb-big #WorldInfo :is(label.checkbox, label.checkbox_label) {
   min-height: 32px;
   align-items: center;
 }
-body.lbm-big #WorldInfo .switch_input_type_icon {
+body.mut-lb-big #WorldInfo .switch_input_type_icon {
   height: 28px;
   font-size: 1.2em;
 }
-body.lbm-big #WorldInfo .editor_maximize {
+body.mut-lb-big #WorldInfo .editor_maximize {
   padding: 6px;
 }
-body.lbm-big #WorldInfo .inline-drawer-header.standoutHeader,
-body.lbm-big .world_entry .inline-drawer-outlet .inline-drawer-header {
+body.mut-lb-big #WorldInfo .inline-drawer-header.standoutHeader,
+body.mut-lb-big .world_entry .inline-drawer-outlet .inline-drawer-header {
   min-height: 40px;
 }
 
 /* =====================================================================
-   NO ZOOM ON iOS  (setting: "Stop iPhone and iPad zooming in on fields")
+   NO ZOOM ON iOS  (lorebook option: "Stop iPhone and iPad zooming in on fields")
    Safari zooms on focus when a field's text is under 16px.
    ===================================================================== */
-body.lbm-nozoom #WorldInfo :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select),
-body.lbm-nozoom #WorldInfo .select2-search__field {
+body.mut-lb-nozoom #WorldInfo :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select),
+body.mut-lb-nozoom #WorldInfo .select2-search__field {
   font-size: 16px !important;
+}
+
+/* ==========================================================================
+   3. CHAT BOX  (layout only)
+   On screens 450px wide or less SillyTavern squeezes the button groups on
+   each side of the chat box into a column one icon wide, so ☰ and the wand
+   stack on top of each other, and so do impersonate, continue and send.
+   ========================================================================== */
+
+/* Both layouts: each group of buttons sits in a row instead of a column */
+body.mut-chat-below :is(#leftSendForm, #rightSendForm),
+body.mut-chat-beside :is(#leftSendForm, #rightSendForm) {
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+/* "In one row under the text box": the text box gets the full width,
+   with ☰ and the wand on the left and the send buttons on the right below it */
+body.mut-chat-below #nonQRFormItems {
+    flex-wrap: wrap;
+    row-gap: 0;
+}
+body.mut-chat-below #send_textarea {
+    order: 0;
+    flex: 1 1 100%;
+    min-width: 0;
+}
+body.mut-chat-below #leftSendForm {
+    order: 1;
+}
+body.mut-chat-below #rightSendForm {
+    order: 2;
+    margin-left: auto;
+}
+
+/* "In one row on each side of the text box" */
+body.mut-chat-beside #nonQRFormItems {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+}
+body.mut-chat-beside #send_textarea {
+    min-width: 0;
+}
+
+/* Bigger buttons (chat box option) */
+body.mut-chat-big :is(#leftSendForm > div, #rightSendForm > div, #options_button) {
+    min-width: 44px;
+    min-height: 44px;
+}
+body.mut-chat-big #options_button {
+    justify-content: center;
+    margin-left: 0;
+}
+body.mut-chat-big #send_form .mes_stop {
+    align-items: center;
+    justify-content: center;
+}
+
+/* Roomier menus (chat box option): the ☰ menu and the wand menu */
+body.mut-chat-menus :is(
+    #options .options-content a,
+    #extensionsMenu > .extension_container > div,
+    #extensionsMenu > div:not(.extension_container)
+) {
+    min-height: 44px;
+    padding: 8px 14px 8px 10px;
+    align-items: center;
+    column-gap: 14px;
+}
+body.mut-chat-menus :is(#options, #extensionsMenu) {
+    max-width: calc(100vw - 12px);
+    max-width: calc(100dvw - 12px);
+}
+body.mut-chat-menus :is(#options .options-content, #extensionsMenu) {
+    /* scroll the menu, not the chat behind it */
+    overscroll-behavior: contain;
+}
+
+/* Stop iPhone and iPad zooming in on the chat box (chat box option) */
+body.mut-chat-nozoom #send_textarea {
+    font-size: 16px !important;
 }

@@ -1,0 +1,93 @@
+<div class="mut-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>Mobile UI Tweaks</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+            <label class="checkbox_label" for="mut_every_screen">
+                <input type="checkbox" id="mut_every_screen" data-path="everyScreen">
+                <span>Use on every screen</span>
+            </label>
+            <small class="mut-note">Normally the tweaks only apply on screens 1000px wide or less, which is where SillyTavern switches to its phone layout.</small>
+
+            <hr class="sysHR">
+
+            <!-- Lorebook editor -->
+            <div class="mut-group" data-group="lorebook">
+                <label class="checkbox_label mut-main-switch" for="mut_lb_enabled">
+                    <input type="checkbox" id="mut_lb_enabled" data-path="lorebook.enabled">
+                    <span>Lorebook editor</span>
+                </label>
+                <small class="mut-note">Rearranges the World Info editor's toolbars, entry headers and fields to fit a phone. Layout only: your theme and colours stay as they are.</small>
+
+                <div class="mut-sub inline-drawer">
+                    <div class="inline-drawer-toggle inline-drawer-header mut-sub-header">
+                        <span>Lorebook options</span>
+                        <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+                    </div>
+                    <div class="inline-drawer-content mut-sub-content">
+                        <label class="checkbox_label" for="mut_lb_big">
+                            <input type="checkbox" id="mut_lb_big" data-path="lorebook.bigTargets">
+                            <span>Bigger tap targets</span>
+                        </label>
+                        <small class="mut-note">Larger buttons, switches, checkboxes and drag handles.</small>
+                        <label class="checkbox_label" for="mut_lb_nozoom">
+                            <input type="checkbox" id="mut_lb_nozoom" data-path="lorebook.noIosZoom">
+                            <span>Stop iPhone and iPad zooming in on fields</span>
+                        </label>
+                        <small class="mut-note">Safari zooms the page when you tap a text field smaller than 16px. This sets lorebook fields to 16px. Only applies on iOS.</small>
+                        <label class="checkbox_label" for="mut_lb_one_open">
+                            <input type="checkbox" id="mut_lb_one_open" data-path="lorebook.oneOpen">
+                            <span>Open one entry at a time</span>
+                        </label>
+                        <small class="mut-note">Opening an entry closes the others and scrolls the one you opened to the top.</small>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="sysHR">
+
+            <!-- Chat box -->
+            <div class="mut-group" data-group="chat">
+                <label class="checkbox_label mut-main-switch" for="mut_chat_enabled">
+                    <input type="checkbox" id="mut_chat_enabled" data-path="chat.enabled">
+                    <span>Chat box</span>
+                </label>
+                <small class="mut-note">Lays out the buttons around the chat box so they no longer stack on a narrow phone, and makes the ☰ menu and the extensions (wand) menu easier to tap. Layout only: your theme and colours stay as they are.</small>
+
+                <div class="mut-sub inline-drawer">
+                    <div class="inline-drawer-toggle inline-drawer-header mut-sub-header">
+                        <span>Chat box options</span>
+                        <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+                    </div>
+                    <div class="inline-drawer-content mut-sub-content">
+                        <div class="mut-field">
+                            <label for="mut_chat_layout">Buttons</label>
+                            <select id="mut_chat_layout" class="text_pole" data-path="chat.layout">
+                                <option value="below">In one row under the text box</option>
+                                <option value="beside">In one row on each side of the text box</option>
+                                <option value="default">Where SillyTavern puts them</option>
+                            </select>
+                        </div>
+                        <label class="checkbox_label" for="mut_chat_big">
+                            <input type="checkbox" id="mut_chat_big" data-path="chat.bigTargets">
+                            <span>Bigger buttons</span>
+                        </label>
+                        <small class="mut-note">Makes the ☰, wand, send, continue, impersonate and stop buttons at least 44px square.</small>
+                        <label class="checkbox_label" for="mut_chat_menus">
+                            <input type="checkbox" id="mut_chat_menus" data-path="chat.roomyMenus">
+                            <span>Roomier menus</span>
+                        </label>
+                        <small class="mut-note">Taller rows in the ☰ menu and the wand menu, kept inside the screen and scrollable.</small>
+                        <label class="checkbox_label" for="mut_chat_nozoom">
+                            <input type="checkbox" id="mut_chat_nozoom" data-path="chat.noIosZoom">
+                            <span>Stop iPhone and iPad zooming in on the chat box</span>
+                        </label>
+                        <small class="mut-note">Sets the chat box text to 16px so Safari does not zoom the page when you tap it. Only applies on iOS.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
