@@ -22,9 +22,9 @@ While the chat box tweak is on, a "Chat box options" submenu under its switch op
 
 ## Look
 
-Like every Starkit extension, the settings panel has two looks. Space Age, the default, is a retro '72 style with sunset stripes and the Righteous and Space Mono fonts, which are bundled in `fonts/` so they work offline (SIL Open Font License, see `fonts/OFL.txt`). Classic follows your SillyTavern theme. The Look switch at the bottom of the settings changes this extension only; the same switch in the Starkit Hangar changes every Starkit extension at once and replaces the choice made here.
+Like every Starkit extension, the settings panel has three looks. Space Age, the default, is a retro '72 style with sunset stripes and the Righteous and Space Mono fonts. Cosmic Arcade is neon mint, magenta and yellow on near-black, with Silkscreen pixel type, Space Grotesk text, square corners, hard drop shadows and faint CRT scanlines. Classic follows your SillyTavern theme. The fonts are bundled in `fonts/` so they work offline (SIL Open Font License, see `fonts/OFL.txt`). The Look dropdown at the bottom of the settings changes this extension only; the same dropdown in the Starkit Hangar changes every Starkit extension at once and replaces the choice made here.
 
-Other Starkit extensions also have a second switch, "Outside the panel", for things they draw elsewhere in SillyTavern, such as a search bar or a shortcut bar. This extension draws nothing of its own outside its settings, and its tweaks keep your theme, so it only has the settings panel switch.
+Other Starkit extensions also have a second dropdown, "Outside the panel", for things they draw elsewhere in SillyTavern, such as a search bar or a shortcut bar. This extension draws nothing of its own outside its settings, and its tweaks keep your theme, so it only has the settings panel dropdown.
 
 ## Installing
 
@@ -42,4 +42,4 @@ The choices are saved in your SillyTavern settings under `extensionSettings.mobi
 
 ## Files
 
-`index.js` decides when each tweak applies, draws the settings panel from `settings.html`, and handles the Look switch. `style.css` holds the settings panel's two looks and both tweaks; the tweaks are scoped under `body.mut-lb-active` and `body.mut-chat-active` so they never touch anything else.
+`index.js` decides when each tweak applies, draws the settings panel from `settings.html`, and handles the Look dropdown. `style.css` holds the settings panel's looks and both tweaks; the tweaks are scoped under `body.mut-lb-active` and `body.mut-chat-active` so they never touch anything else.
