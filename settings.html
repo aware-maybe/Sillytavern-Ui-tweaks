@@ -88,6 +88,44 @@
                     </div>
                 </div>
             </div>
+
+            <hr class="sysHR">
+
+            <!-- Thinking -->
+            <div class="mut-group" data-group="thinking">
+                <label class="checkbox_label mut-main-switch" for="mut_th_enabled">
+                    <input type="checkbox" id="mut_th_enabled" data-path="thinking.enabled">
+                    <span>Thinking window</span>
+                </label>
+                <small class="mut-note">Shows the AI's thoughts in a box that stays the same height while they come in, instead of growing down the chat. Tap the box, or the expand button beside copy, to read them in a full-screen window. Layout only: your theme and colours stay as they are.</small>
+
+                <div class="mut-sub inline-drawer">
+                    <div class="inline-drawer-toggle inline-drawer-header mut-sub-header">
+                        <span>Thinking options</span>
+                        <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+                    </div>
+                    <div class="inline-drawer-content mut-sub-content">
+                        <div class="mut-field">
+                            <label for="mut_th_height">Box height</label>
+                            <select id="mut_th_height" class="text_pole" data-path="thinking.height">
+                                <option value="short">Short, about 5 lines</option>
+                                <option value="medium">Medium, about 9 lines</option>
+                                <option value="tall">Tall, about 14 lines</option>
+                            </select>
+                        </div>
+                        <label class="checkbox_label" for="mut_th_follow">
+                            <input type="checkbox" id="mut_th_follow" data-path="thinking.follow">
+                            <span>Follow the newest thoughts</span>
+                        </label>
+                        <small class="mut-note">While the AI is thinking, the box and the full-screen window keep scrolling to the latest line. Scroll up to stop following; scroll back to the bottom to follow again.</small>
+                        <label class="checkbox_label" for="mut_th_tap">
+                            <input type="checkbox" id="mut_th_tap" data-path="thinking.tapToOpen">
+                            <span>Tap the thoughts to open them</span>
+                        </label>
+                        <small class="mut-note">With this off, only the expand button opens the full-screen window.</small>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

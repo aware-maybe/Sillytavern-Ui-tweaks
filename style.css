@@ -1,14 +1,15 @@
 /* ==========================================================================
    Mobile UI Tweaks — styles
 
-   Three parts:
+   Four parts:
      1. The settings panel, in the Starkit design language. Classic follows
         your SillyTavern theme; Space Age applies while <body> has the class
         "mut-space-age-panels", and Cosmic Arcade adds "mut-arcade-panels".
      2. The lorebook tweak, under body.mut-lb-active.
      3. The chat box tweak, under body.mut-chat-active.
+     4. The thinking window tweak, under body.mut-th-active.
 
-   Parts 2 and 3 are layout only: nothing in them sets a colour, background,
+   Parts 2 to 4 are layout only: nothing in them sets a colour, background,
    border colour or font, so SillyTavern keeps whatever theme you use.
    index.js adds their classes on screens 1000px wide or less (or always, if
    "Use on every screen" is on).
@@ -1102,3 +1103,47 @@ body.mut-arcade-panels .mut-settings .starkit-dd-btn { border-bottom-width: 1.5p
 body.mut-arcade-panels .mut-settings .starkit-dd-menu { padding-top: 16px; }
 body.mut-arcade-panels .mut-settings .starkit-dd-opt.is-on { box-shadow: inset 4px 0 0 var(--sa-orange); }
 body.mut-arcade-panels .mut-settings .starkit-sw i { border-radius: 0 !important; box-shadow: 0 0 6px currentColor; }
+
+/* ==========================================================================
+   4. THINKING WINDOW  (layout only)
+   The AI's thoughts (.mes_reasoning) keep one height while they stream in,
+   and scroll inside that box. index.js keeps the box on the newest line and
+   opens the thoughts full screen when tapped.
+   ========================================================================== */
+body.mut-th-short  { --mut-th-height: 7.5em; }
+body.mut-th-medium { --mut-th-height: 13.5em; }
+body.mut-th-tall   { --mut-th-height: 21em; }
+
+body.mut-th-active #chat .mes_reasoning {
+    max-height: var(--mut-th-height, 13.5em);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+body.mut-th-tap #chat .mes_reasoning {
+    cursor: zoom-in;
+}
+
+/* the expand button beside copy and edit, only while the tweak is on */
+.mut-th-open {
+    display: none;
+}
+body.mut-th-active .mut-th-open {
+    display: inline-flex;
+}
+/* SillyTavern hides the other buttons while thoughts are being edited; this one too */
+.mes_reasoning_details:has(.reasoning_edit_textarea) .mut-th-open {
+    display: none;
+}
+
+/* the full-screen window: SillyTavern's own popup, with the thoughts in their usual formatting */
+.mut-th-popup {
+    text-align: left;
+}
+.mut-th-popup .mut-th-title {
+    margin: 0 0 10px;
+}
+.mut-th-popup .mut-th-full {
+    max-height: none;
+    overflow: visible;
+    margin-bottom: 0;
+}
